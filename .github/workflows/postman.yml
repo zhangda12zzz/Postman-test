@@ -9,7 +9,7 @@ on:
 jobs:
   RUN-Postman-API-Test:
 
-    runs-on: ubuntu-latest
+    runs-on: windows-latest 
 
     strategy:
       matrix:
@@ -37,13 +37,13 @@ jobs:
         run: npm run data-driven-test
 
       - name: Archive Postman test report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Postman-test-report
           path: allure-results
 
       - name: Upload Postman report to GitHub
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Postman-test-report
           path: allure-results
